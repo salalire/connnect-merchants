@@ -4,40 +4,158 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Rural-Urban Connect</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Rural-Urban Connect</div>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="marketplace.html">Marketplace</a>
-                <a href="register.html">Register</a>
+
+    <div class="login-wrapper">
+
+        <!-- Left Panel: Image + Branding -->
+        <div class="left-panel">
+            <div class="overlay"></div>
+            <div class="left-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h1>Rural-Urban Connect</h1>
+                    <p>Bridging the gap between rural farmers and urban merchants across Ethiopia</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Merchants</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">12+</span>
+                        <span class="stat-label">Regions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Deals Made</span>
+                    </div>
+                </div>
+
+                <div class="testimonial">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&h=60&fit=crop&crop=face" alt="User" class="testimonial-avatar">
+                    <div class="testimonial-text">
+                        <p>"This platform helped me sell my coffee directly to Addis Ababa merchants at fair prices."</p>
+                        <span>— Abebe, Coffee Farmer, Jimma</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
 
-    <div class="container">
-        <div class="form-container">
-            <h2>Login</h2>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="username" required>
+        <!-- Right Panel: Login Form -->
+        <div class="right-panel">
+            <div class="form-box">
+
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account to continue</p>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="password" required>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorText">Invalid username or password</span>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span id="btnText">Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="divider">
+                    <span>Don't have an account?</span>
                 </div>
-                <div id="errorMessage" class="error-message"></div>
-                <button type="submit" class="btn btn-primary">Login</button>
-            </form>
-            <p>Don't have an account? <a href="register.html">Register here</a></p>
+
+                <a href="register.html" class="register-link">
+                    Create New Account
+                </a>
+
+                <a href="index.html" class="back-home">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+
+            </div>
         </div>
+
     </div>
 
     <script src="js/config.js"></script>
-    <script src="js/login.js"></script>
+    <script src="js/navbar.js"></script>
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const btn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('btnText');
+            const errorMessage = document.getElementById('errorMessage');
+
+            btn.classList.add('loading');
+            btnText.textContent = 'Signing in...';
+            errorMessage.style.display = 'none';
+
+            const formData = {
+                username: document.getElementById('username').value,
+                password: document.getElementById('password').value,
+            };
+
+            try {
+                const response = await apiRequest(API_ENDPOINTS.login, {
+                    method: 'POST',
+                    body: JSON.stringify(formData),
+                });
+
+                if (response.ok) {
+                    btnText.textContent = 'Success!';
+                    btn.classList.add('success');
+                    setTimeout(() => window.location.href = 'marketplace.html', 800);
+                } else {
+                    errorMessage.style.display = 'flex';
+                    btn.classList.remove('loading');
+                    btnText.textContent = 'Sign In';
+                }
+            } catch (error) {
+                errorMessage.style.display = 'flex';
+                document.getElementById('errorText').textContent = 'Connection failed. Please try again.';
+                btn.classList.remove('loading');
+                btnText.textContent = 'Sign In';
+            }
+        });
+    </script>
 </body>
 </html>

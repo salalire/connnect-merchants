@@ -3,56 +3,284 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rural-Urban Connect - Home</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Rural-Urban Connect - Ethiopia Trade Platform</title>
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Rural-Urban Connect</div>
-            <div class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="marketplace.html">Marketplace</a>
-                <a href="messages.html" id="messagesLink" style="display:none;">Messages</a>
-                <a href="my-listings.html" id="myListingsLink" style="display:none;">My Listings</a>
-                <a href="login.html" id="loginLink">Login</a>
-                <a href="register.html" id="registerLink">Register</a>
-                <a href="#" id="logoutLink" style="display:none;">Logout</a>
-            </div>
-        </div>
-    </nav>
 
-    <section class="hero">
-        <div class="container">
-            <h1>Connect Rural & Urban Merchants</h1>
-            <p>Direct trade platform eliminating middlemen for fair prices</p>
+<!-- NAVBAR -->
+<nav class="navbar" id="mainNavbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo-icon"><i class="fas fa-handshake"></i></div>
+            <div class="nav-brand-text">
+                <span>Rural-Urban Connect</span>
+                <span>Ethiopia Trade Platform</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="messages.html" id="messagesLink" style="display:none;">Messages</a>
+            <a href="my-listings.html" id="myListingsLink" style="display:none;">My Listings</a>
+            <a href="login.html" id="loginLink" class="btn-nav-login">Login</a>
+            <a href="register.html" id="registerLink" class="btn-nav-register">Register</a>
+            <a href="#" id="logoutLink" class="btn-logout" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge"><i class="fas fa-leaf"></i> Ethiopia's #1 Agricultural Trade Platform</div>
+            <h1>Connect <span>Rural Farmers</span> with Urban Markets</h1>
+            <p>We eliminate unnecessary middlemen so rural merchants get fair prices and urban buyers access quality products directly from the source.</p>
             <div class="hero-buttons">
-                <a href="register.html" class="btn btn-primary">Get Started</a>
-                <a href="marketplace.html" class="btn btn-secondary">Browse Marketplace</a>
+                <a href="register.html" class="btn-hero-primary"><i class="fas fa-user-plus"></i> Join the Platform</a>
+                <a href="marketplace.html" class="btn-hero-secondary"><i class="fas fa-store"></i> Browse Marketplace</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><span class="hero-stat-num">500+</span><span class="hero-stat-label">Active Merchants</span></div>
+                <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Ethiopian Regions</span></div>
+                <div class="hero-stat"><span class="hero-stat-num">1,200+</span><span class="hero-stat-label">Deals Completed</span></div>
             </div>
         </div>
-    </section>
+        <div class="hero-card">
+            <div class="hero-card-title">🔥 Latest Listings</div>
+            <div class="hero-card-listings">
+                <div class="hero-listing-item">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=100&h=100&fit=crop" alt="Coffee" class="hero-listing-img">
+                    <div class="hero-listing-info"><strong>Arabica Coffee Beans</strong><span>Jimma, Oromia • 500kg</span></div>
+                    <span class="hero-listing-price">85 ETB/kg</span>
+                </div>
+                <div class="hero-listing-item">
+                    <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop" alt="Teff" class="hero-listing-img">
+                    <div class="hero-listing-info"><strong>White Teff Grain</strong><span>Gojam, Amhara • 1 Ton</span></div>
+                    <span class="hero-listing-price">45 ETB/kg</span>
+                </div>
+                <div class="hero-listing-item">
+                    <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=100&h=100&fit=crop" alt="Tomatoes" class="hero-listing-img">
+                    <div class="hero-listing-info"><strong>Fresh Tomatoes</strong><span>Ziway, Oromia • 200kg</span></div>
+                    <span class="hero-listing-price">12 ETB/kg</span>
+                </div>
+            </div>
+            <a href="marketplace.html" class="hero-card-cta">View All Listings →</a>
+        </div>
+    </div>
+</section>
 
-    <section class="features">
-        <div class="container">
-            <h2>How It Works</h2>
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>For Rural Merchants</h3>
-                    <p>Post products you have available from farmers. Connect directly with urban buyers.</p>
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="section-header">
+        <span class="section-tag">Simple Process</span>
+        <h2>How It Works</h2>
+        <p>Connect, negotiate, and trade in just a few simple steps — no middlemen, no hidden fees.</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card"><div class="step-number"><i class="fas fa-user-plus"></i></div><h3>Create Account</h3><p>Register as a rural or urban merchant. Verify your business and location details.</p></div>
+        <div class="step-card"><div class="step-number"><i class="fas fa-list-alt"></i></div><h3>Post Listings</h3><p>Rural merchants post available products. Urban merchants post what they need.</p></div>
+        <div class="step-card"><div class="step-number"><i class="fas fa-comments"></i></div><h3>Connect & Negotiate</h3><p>Message directly, negotiate prices, and agree on quantities and delivery terms.</p></div>
+        <div class="step-card"><div class="step-number"><i class="fas fa-handshake"></i></div><h3>Close the Deal</h3><p>Finalize the trade directly. Handle payment and delivery on your own terms.</p></div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+    <div class="section-header">
+        <span class="section-tag">Browse by Category</span>
+        <h2>What's Available</h2>
+        <p>From highland coffee to lowland vegetables — find everything Ethiopia's farms produce.</p>
+    </div>
+    <div class="categories-grid">
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="Coffee">
+            <div class="category-overlay"><div class="category-info"><h3>Coffee & Tea</h3><span>Arabica, Sidama, Yirgacheffe</span></div></div>
+        </a>
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80" alt="Grains">
+            <div class="category-overlay"><div class="category-info"><h3>Grains & Cereals</h3><span>Teff, Wheat, Barley, Sorghum</span></div></div>
+        </a>
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80" alt="Vegetables">
+            <div class="category-overlay"><div class="category-info"><h3>Vegetables</h3><span>Tomatoes, Onions, Peppers</span></div></div>
+        </a>
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=600&q=80" alt="Fruits">
+            <div class="category-overlay"><div class="category-info"><h3>Fruits</h3><span>Mango, Avocado, Banana</span></div></div>
+        </a>
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80" alt="Spices">
+            <div class="category-overlay"><div class="category-info"><h3>Spices & Herbs</h3><span>Berbere, Turmeric, Ginger</span></div></div>
+        </a>
+        <a href="marketplace.html" class="category-card">
+            <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80" alt="Livestock">
+            <div class="category-overlay"><div class="category-info"><h3>Livestock</h3><span>Cattle, Sheep, Goats</span></div></div>
+        </a>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+    <div class="why-us-inner">
+        <div class="why-us-image">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80" alt="Ethiopian Farmers">
+            <div class="why-us-badge">
+                <div class="why-badge-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="why-badge-text"><strong>100%</strong><span>Verified Merchants</span></div>
+            </div>
+        </div>
+        <div class="why-us-content">
+            <div class="section-header" style="text-align:left;margin-bottom:40px;">
+                <span class="section-tag">Why Choose Us</span>
+                <h2>Fair Trade for Every Ethiopian Merchant</h2>
+                <p>We built this platform to solve a real problem — unfair pricing caused by too many middlemen in Ethiopia's agricultural supply chain.</p>
+            </div>
+            <div class="why-features">
+                <div class="why-feature">
+                    <div class="why-feature-icon"><i class="fas fa-ban"></i></div>
+                    <div class="why-feature-text"><h4>No Middlemen</h4><p>Rural and urban merchants connect directly, keeping more profit in the hands of those who do the real work.</p></div>
                 </div>
-                <div class="feature-card">
-                    <h3>For Urban Merchants</h3>
-                    <p>Find products you need. Request specific items. Negotiate directly with suppliers.</p>
+                <div class="why-feature">
+                    <div class="why-feature-icon"><i class="fas fa-tags"></i></div>
+                    <div class="why-feature-text"><h4>Transparent Pricing</h4><p>All prices are visible and negotiated directly between parties — no hidden markups or surprise fees.</p></div>
                 </div>
-                <div class="feature-card">
-                    <h3>Direct Communication</h3>
-                    <p>Message system for price negotiation. Handle payment and delivery yourselves.</p>
+                <div class="why-feature">
+                    <div class="why-feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="why-feature-text"><h4>Mobile Friendly</h4><p>Designed for Ethiopian merchants on the go — works great on any phone, even on slow connections.</p></div>
+                </div>
+                <div class="why-feature">
+                    <div class="why-feature-icon"><i class="fas fa-comments"></i></div>
+                    <div class="why-feature-text"><h4>Direct Messaging</h4><p>Built-in messaging lets you negotiate, ask questions, and close deals without leaving the platform.</p></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <script src="js/auth.js"></script>
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="section-header">
+        <span class="section-tag">Success Stories</span>
+        <h2>What Merchants Say</h2>
+        <p>Real stories from rural and urban merchants who are already benefiting from direct trade.</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"Before this platform, I was selling my coffee for 50 ETB/kg to middlemen. Now I sell directly to Addis merchants for 85 ETB/kg. My income doubled!"</p>
+            <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face" alt="Abebe">
+                <div><strong>Abebe Girma</strong><span>Coffee Merchant, Jimma</span></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"I run a grocery store in Addis Ababa. Finding reliable rural suppliers used to take weeks. Now I post a request and get responses within hours."</p>
+            <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Dawit">
+                <div><strong>Dawit Bekele</strong><span>Urban Merchant, Addis Ababa</span></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"The messaging system is simple and works well. I negotiated a deal for 2 tons of teff directly with a buyer in Dire Dawa. No broker needed!"</p>
+            <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=100&h=100&fit=crop&crop=face" alt="Tigist">
+                <div><strong>Tigist Haile</strong><span>Grain Supplier, Gojam</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+        <h2>Ready to Trade Fairly?</h2>
+        <p>Join hundreds of Ethiopian merchants already using Rural-Urban Connect to grow their business and earn fair prices.</p>
+        <div class="cta-buttons">
+            <a href="register.html" class="btn-hero-primary"><i class="fas fa-user-plus"></i> Create Free Account</a>
+            <a href="marketplace.html" class="btn-hero-secondary"><i class="fas fa-store"></i> Browse Marketplace</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="nav-logo-icon" style="margin-bottom:20px;"><i class="fas fa-handshake"></i></div>
+            <h3>Rural-Urban Connect</h3>
+            <p>Empowering Ethiopian merchants by creating direct trade connections between rural suppliers and urban buyers — eliminating middlemen for fair, transparent pricing.</p>
+            <div class="footer-social">
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://t.me/salalire" class="social-btn telegram" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                <li><a href="register.html"><i class="fas fa-chevron-right"></i> Register</a></li>
+                <li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+                <li><a href="messages.html"><i class="fas fa-chevron-right"></i> Messages</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Coffee & Tea</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Grains & Cereals</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Vegetables</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Fruits</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Livestock</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div class="contact-info"><span>Phone / WhatsApp</span><a href="tel:+251953946652">+251 953 946 652</a></div>
+            </div>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-info"><span>Email</span><a href="mailto:samuellire0776@gmail.com">samuellire0776@gmail.com</a></div>
+            </div>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-info"><span>Location</span><p>Addis Ababa, Ethiopia</p></div>
+            </div>
+            <div class="footer-newsletter">
+                <p>Get updates on new listings:</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="button" onclick="alert('Subscribed! Thank you.')">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 <span>Rural-Urban Connect</span>. Built with ❤️ for Ethiopian Merchants.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="mailto:samuellire0776@gmail.com">Support</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/navbar.js"></script>
 </body>
 </html>

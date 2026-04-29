@@ -1,16 +1,22 @@
 from django.db import models
 from accounts.models import User
 
+
 class Conversation(models.Model):
     participants = models.ManyToManyField(User, related_name='conversations')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    
+
     class Meta:
         ordering = ['-updated_at']
-    
+
     def __str__(self):
         return f"Conversation {self.id}"
+
+    def unread_count_for(self, user):
+        """Returns the number of unread messages for a given user in this conversation."""
+        return self.messages.exclude(sender=user).filter(is_read=False).count()
+
 
 class Message(models.Model):
     conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name='messages')
@@ -18,9 +24,9 @@ class Message(models.Model):
     content = models.TextField()
     is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
-    
+
     class Meta:
         ordering = ['created_at']
-    
+
     def __str__(self):
-        return f"Message from {self.sender.username}"
+        return f"Message from {self.sender.username} in Conversation {self.conversation_id}"

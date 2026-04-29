@@ -4,68 +4,405 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Rural-Urban Connect</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Rural-Urban Connect</div>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="marketplace.html">Marketplace</a>
-                <a href="login.html">Login</a>
+
+<!-- NAVBAR -->
+<nav class="navbar solid" id="mainNavbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo-icon"><i class="fas fa-handshake"></i></div>
+            <div class="nav-brand-text">
+                <span>Rural-Urban Connect</span>
+                <span>Ethiopia Trade Platform</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="login.html" id="loginLink" class="btn-nav-login">Login</a>
+            <a href="register.html" id="registerLink" class="btn-nav-register active">Register</a>
+            <a href="#" id="logoutLink" class="btn-logout" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="register-hero">
+    <div class="register-hero-content">
+        <h1>Join Rural-Urban Connect</h1>
+        <p>Create your free account and start trading directly with merchants across Ethiopia</p>
+    </div>
+</div>
+
+<!-- REGISTER SECTION -->
+<div class="register-section">
+    <div class="register-card">
+
+        <!-- SIDEBAR -->
+        <div class="register-sidebar">
+            <div>
+                <h3>Why Join Us?</h3>
+                <p>Thousands of Ethiopian merchants are already trading fairly on our platform.</p>
+            </div>
+            <div class="sidebar-benefits">
+                <div class="sidebar-benefit">
+                    <div class="benefit-icon"><i class="fas fa-ban"></i></div>
+                    <div><h4>No Middlemen</h4><p>Trade directly and keep more of your profit.</p></div>
+                </div>
+                <div class="sidebar-benefit">
+                    <div class="benefit-icon"><i class="fas fa-tags"></i></div>
+                    <div><h4>Fair Prices</h4><p>Negotiate directly for the best deal.</p></div>
+                </div>
+                <div class="sidebar-benefit">
+                    <div class="benefit-icon"><i class="fas fa-comments"></i></div>
+                    <div><h4>Direct Messaging</h4><p>Chat with buyers and sellers instantly.</p></div>
+                </div>
+                <div class="sidebar-benefit">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div><h4>Verified Merchants</h4><p>All users are verified for your safety.</p></div>
+                </div>
+            </div>
+            <hr class="sidebar-divider">
+            <div class="sidebar-type-selector">
+                <p>I am registering as:</p>
+                <label class="type-option selected" id="ruralOption">
+                    <input type="radio" name="sidebarType" value="rural" checked>
+                    <div class="type-icon"><i class="fas fa-tractor"></i></div>
+                    <div class="type-text">
+                        <strong>Rural Merchant</strong>
+                        <span>I supply products from farms</span>
+                    </div>
+                </label>
+                <label class="type-option" id="urbanOption">
+                    <input type="radio" name="sidebarType" value="urban">
+                    <div class="type-icon"><i class="fas fa-store"></i></div>
+                    <div class="type-text">
+                        <strong>Urban Merchant</strong>
+                        <span>I buy products for my business</span>
+                    </div>
+                </label>
             </div>
         </div>
-    </nav>
 
-    <div class="container">
-        <div class="form-container">
-            <h2>Register</h2>
+        <!-- FORM AREA -->
+        <div class="register-form-area">
+            <div class="form-title">
+                <h2>Create Your Account</h2>
+                <p>Fill in your details below — it only takes 2 minutes</p>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="form-steps">
+                <div class="form-step active" id="step1Indicator">
+                    <div class="step-dot">1</div>
+                    <span class="step-label">Account Info</span>
+                </div>
+                <div class="step-line" id="line1"></div>
+                <div class="form-step" id="step2Indicator">
+                    <div class="step-dot">2</div>
+                    <span class="step-label">Business Info</span>
+                </div>
+                <div class="step-line" id="line2"></div>
+                <div class="form-step" id="step3Indicator">
+                    <div class="step-dot">3</div>
+                    <span class="step-label">Done</span>
+                </div>
+            </div>
+
+            <div id="globalError" class="global-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="globalErrorText">Something went wrong. Please try again.</span>
+            </div>
+
             <form id="registerForm">
-                <div class="form-group">
-                    <label>Username</label>
-                    <input type="text" id="username" required>
+                <!-- STEP 1: Account Info -->
+                <div id="formStep1">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Username <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="username" placeholder="e.g. abebe_girma" required>
+                            </div>
+                            <span class="input-error" id="usernameError">Username is required</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" placeholder="your@email.com" required>
+                            </div>
+                            <span class="input-error" id="emailError">Valid email is required</span>
+                        </div>
+                        <div class="input-group">
+                            <label>Password <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" placeholder="Min. 8 characters" required>
+                                <i class="fas fa-eye toggle-password" id="togglePass"></i>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-segment" id="seg1"></div>
+                                    <div class="strength-segment" id="seg2"></div>
+                                    <div class="strength-segment" id="seg3"></div>
+                                    <div class="strength-segment" id="seg4"></div>
+                                </div>
+                                <span class="strength-label" id="strengthLabel">Enter a password</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phoneNumber" placeholder="+251 9XX XXX XXX" required>
+                            </div>
+                            <span class="input-error" id="phoneError">Phone number is required</span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <span class="login-redirect">Already have an account? <a href="login.html">Sign in</a></span>
+                        <button type="button" class="btn-submit" id="nextBtn">
+                            Next Step <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="email" required>
+
+                <!-- STEP 2: Business Info -->
+                <div id="formStep2" style="display:none;">
+                    <div class="form-grid">
+                        <div class="input-group full-width">
+                            <label>Merchant Type <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user-tag input-icon"></i>
+                                <select id="merchantType" required>
+                                    <option value="">Select your merchant type</option>
+                                    <option value="rural">Rural Merchant (I supply from farms)</option>
+                                    <option value="urban">Urban Merchant (I buy for my business)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Business Name <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-building input-icon"></i>
+                                <input type="text" id="businessName" placeholder="e.g. Girma Coffee Trading" required>
+                            </div>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Location <span>*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-map-marker-alt input-icon"></i>
+                                <input type="text" id="location" placeholder="e.g. Jimma, Oromia" required>
+                            </div>
+                            <span class="input-hint">City and region where your business operates</span>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Business Description</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-align-left input-icon"></i>
+                                <textarea id="description" placeholder="Tell other merchants about your business, what you sell or buy..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-submit" id="backBtn" style="background:white;color:#16a34a;border:2px solid #16a34a;box-shadow:none;">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span id="submitText">Create Account</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="password" required>
-                </div>
-                <div class="form-group">
-                    <label>Merchant Type</label>
-                    <select id="merchantType" required>
-                        <option value="">Select Type</option>
-                        <option value="rural">Rural Merchant</option>
-                        <option value="urban">Urban Merchant</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Business Name</label>
-                    <input type="text" id="businessName" required>
-                </div>
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="tel" id="phoneNumber" required>
-                </div>
-                <div class="form-group">
-                    <label>Location</label>
-                    <input type="text" id="location" required>
-                </div>
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="description" rows="3"></textarea>
-                </div>
-                <div id="errorMessage" class="error-message"></div>
-                <button type="submit" class="btn btn-primary">Register</button>
             </form>
-            <p>Already have an account? <a href="login.html">Login here</a></p>
+
+            <!-- SUCCESS -->
+            <div class="success-overlay" id="successOverlay">
+                <div class="success-icon"><i class="fas fa-check"></i></div>
+                <h3>Account Created!</h3>
+                <p>Welcome to Rural-Urban Connect. You can now browse the marketplace and connect with merchants.</p>
+                <a href="marketplace.html" class="btn-submit" style="text-decoration:none;margin-top:10px;">
+                    Go to Marketplace <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
     </div>
+</div>
 
-    <script src="js/config.js"></script>
-    <script src="js/register.js"></script>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="nav-logo-icon" style="margin-bottom:20px;"><i class="fas fa-handshake"></i></div>
+            <h3>Rural-Urban Connect</h3>
+            <p>Empowering Ethiopian merchants by creating direct trade connections between rural suppliers and urban buyers.</p>
+            <div class="footer-social">
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://t.me/salalire" class="social-btn telegram" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                <li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Coffee & Tea</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Grains & Cereals</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Vegetables</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div class="contact-info"><span>Phone</span><a href="tel:+251953946652">+251 953 946 652</a></div>
+            </div>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-info"><span>Email</span><a href="mailto:samuellire0776@gmail.com">samuellire0776@gmail.com</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 <span>Rural-Urban Connect</span>. Built with ❤️ for Ethiopian Merchants.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/navbar.js"></script>
+<script>
+// Sidebar type selector sync
+document.querySelectorAll('.type-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+        document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        const val = this.querySelector('input').value;
+        document.getElementById('merchantType').value = val;
+    });
+});
+
+// Password strength
+document.getElementById('password').addEventListener('input', function() {
+    const val = this.value;
+    const segs = [document.getElementById('seg1'), document.getElementById('seg2'), document.getElementById('seg3'), document.getElementById('seg4')];
+    const label = document.getElementById('strengthLabel');
+    segs.forEach(s => { s.className = 'strength-segment'; });
+    if (val.length === 0) { label.textContent = 'Enter a password'; return; }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = ['weak','weak','medium','strong'];
+    const labels = ['Too short','Weak','Medium','Strong'];
+    for (let i = 0; i < score; i++) segs[i].classList.add(levels[score-1]);
+    label.textContent = labels[score-1] || 'Too short';
+});
+
+// Toggle password
+document.getElementById('togglePass').addEventListener('click', function() {
+    const inp = document.getElementById('password');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    this.classList.toggle('fa-eye');
+    this.classList.toggle('fa-eye-slash');
+});
+
+// Step navigation
+document.getElementById('nextBtn').addEventListener('click', function() {
+    const u = document.getElementById('username').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const p = document.getElementById('password').value;
+    const ph = document.getElementById('phoneNumber').value.trim();
+    let valid = true;
+    if (!u) { document.getElementById('usernameError').classList.add('show'); valid = false; } else { document.getElementById('usernameError').classList.remove('show'); }
+    if (!e || !e.includes('@')) { document.getElementById('emailError').classList.add('show'); valid = false; } else { document.getElementById('emailError').classList.remove('show'); }
+    if (!ph) { document.getElementById('phoneError').classList.add('show'); valid = false; } else { document.getElementById('phoneError').classList.remove('show'); }
+    if (!valid) return;
+    document.getElementById('formStep1').style.display = 'none';
+    document.getElementById('formStep2').style.display = 'block';
+    document.getElementById('step1Indicator').classList.remove('active');
+    document.getElementById('step1Indicator').classList.add('done');
+    document.getElementById('step1Indicator').querySelector('.step-dot').innerHTML = '<i class="fas fa-check" style="font-size:0.7rem"></i>';
+    document.getElementById('line1').classList.add('done');
+    document.getElementById('step2Indicator').classList.add('active');
+});
+
+document.getElementById('backBtn').addEventListener('click', function() {
+    document.getElementById('formStep2').style.display = 'none';
+    document.getElementById('formStep1').style.display = 'block';
+    document.getElementById('step2Indicator').classList.remove('active');
+    document.getElementById('step1Indicator').classList.remove('done');
+    document.getElementById('step1Indicator').classList.add('active');
+    document.getElementById('step1Indicator').querySelector('.step-dot').textContent = '1';
+    document.getElementById('line1').classList.remove('done');
+});
+
+// Form submit
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const txt = document.getElementById('submitText');
+    const err = document.getElementById('globalError');
+    err.classList.remove('show');
+    btn.disabled = true;
+    txt.textContent = 'Creating account...';
+
+    const data = {
+        username: document.getElementById('username').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        phone_number: document.getElementById('phoneNumber').value.trim(),
+        merchant_type: document.getElementById('merchantType').value,
+        business_name: document.getElementById('businessName').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        description: document.getElementById('description').value.trim(),
+    };
+
+    try {
+        const res = await apiRequest(API_ENDPOINTS.register, { method: 'POST', body: JSON.stringify(data) });
+        if (res.ok) {
+            document.getElementById('step2Indicator').classList.remove('active');
+            document.getElementById('step2Indicator').classList.add('done');
+            document.getElementById('step2Indicator').querySelector('.step-dot').innerHTML = '<i class="fas fa-check" style="font-size:0.7rem"></i>';
+            document.getElementById('line2').classList.add('done');
+            document.getElementById('step3Indicator').classList.add('active');
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('successOverlay').classList.add('show');
+        } else {
+            const errData = await res.json();
+            const msg = Object.values(errData).flat().join(' ');
+            document.getElementById('globalErrorText').textContent = msg || 'Registration failed.';
+            err.classList.add('show');
+            btn.disabled = false;
+            txt.textContent = 'Create Account';
+        }
+    } catch (ex) {
+        document.getElementById('globalErrorText').textContent = 'Connection error. Please try again.';
+        err.classList.add('show');
+        btn.disabled = false;
+        txt.textContent = 'Create Account';
+    }
+});
+</script>
 </body>
 </html>

@@ -4,88 +4,257 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marketplace - Rural-Urban Connect</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">Rural-Urban Connect</div>
-            <div class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="marketplace.html">Marketplace</a>
-                <a href="messages.html" id="messagesLink" style="display:none;">Messages</a>
-                <a href="my-listings.html" id="myListingsLink" style="display:none;">My Listings</a>
-                <a href="login.html" id="loginLink">Login</a>
-                <a href="register.html" id="registerLink">Register</a>
-                <a href="#" id="logoutLink" style="display:none;">Logout</a>
+
+<!-- NAVBAR -->
+<nav class="navbar solid" id="mainNavbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo-icon"><i class="fas fa-handshake"></i></div>
+            <div class="nav-brand-text">
+                <span>Rural-Urban Connect</span>
+                <span>Ethiopia Trade Platform</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="marketplace.html" class="active">Marketplace</a>
+            <a href="messages.html" id="messagesLink" style="display:none;">Messages</a>
+            <a href="my-listings.html" id="myListingsLink" style="display:none;">My Listings</a>
+            <a href="login.html" id="loginLink" class="btn-nav-login">Login</a>
+            <a href="register.html" id="registerLink" class="btn-nav-register">Register</a>
+            <a href="#" id="logoutLink" class="btn-logout" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="market-hero">
+    <div class="market-hero-content">
+        <h1>Ethiopian Marketplace</h1>
+        <p>Browse products from rural merchants or post what you need — direct trade, fair prices.</p>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="heroSearch" placeholder="Search coffee, teff, tomatoes, livestock...">
+            <button onclick="applySearch()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="market-hero-stats">
+            <span class="market-hero-stat"><i class="fas fa-list"></i> <span id="totalListings">0</span> Active Listings</span>
+            <span class="market-hero-stat"><i class="fas fa-users"></i> 500+ Verified Merchants</span>
+            <span class="market-hero-stat"><i class="fas fa-map-marker-alt"></i> 12 Ethiopian Regions</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="market-layout">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-sidebar">
+        <h3>Filters <span class="filter-clear" onclick="clearFilters()">Clear all</span></h3>
+
+        <div class="filter-group">
+            <h4>Listing Type</h4>
+            <div class="filter-options">
+                <label class="filter-option">
+                    <input type="radio" name="typeFilter" value="" checked onchange="applyFilters()"> All Listings
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="typeFilter" value="available" onchange="applyFilters()">
+                    Products Available <span class="count" id="availableCount">0</span>
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="typeFilter" value="request" onchange="applyFilters()">
+                    Product Requests <span class="count" id="requestCount">0</span>
+                </label>
             </div>
         </div>
-    </nav>
 
-    <div class="container">
-        <div class="marketplace-header">
-            <h2>Marketplace</h2>
-            <button id="createListingBtn" class="btn btn-primary" style="display:none;">Create Listing</button>
+        <div class="filter-group">
+            <h4>Category</h4>
+            <div class="filter-options">
+                <label class="filter-option"><input type="radio" name="catFilter" value="" checked onchange="applyFilters()"> All Categories</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="coffee" onchange="applyFilters()"> ☕ Coffee & Tea</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="grains" onchange="applyFilters()"> 🌾 Grains & Cereals</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="vegetables" onchange="applyFilters()"> 🥦 Vegetables</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="fruits" onchange="applyFilters()"> 🍎 Fruits</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="spices" onchange="applyFilters()"> 🌶️ Spices & Herbs</label>
+                <label class="filter-option"><input type="radio" name="catFilter" value="livestock" onchange="applyFilters()"> 🐄 Livestock</label>
+            </div>
         </div>
 
-        <div class="filters">
-            <select id="typeFilter">
-                <option value="">All Types</option>
-                <option value="available">Products Available</option>
-                <option value="request">Product Requests</option>
-            </select>
-            <input type="text" id="searchInput" placeholder="Search products...">
-            <input type="text" id="locationFilter" placeholder="Filter by location">
-            <button id="filterBtn" class="btn btn-secondary">Filter</button>
+        <div class="filter-group">
+            <h4>Location</h4>
+            <input type="text" class="filter-input" id="locationFilter" placeholder="e.g. Jimma, Addis..." oninput="applyFilters()">
         </div>
 
-        <div id="listingsContainer" class="listings-grid"></div>
-    </div>
+        <div class="filter-group">
+            <h4>Merchant Type</h4>
+            <div class="filter-options">
+                <label class="filter-option"><input type="radio" name="merchantFilter" value="" checked onchange="applyFilters()"> All Merchants</label>
+                <label class="filter-option"><input type="radio" name="merchantFilter" value="rural" onchange="applyFilters()"> 🌿 Rural Merchants</label>
+                <label class="filter-option"><input type="radio" name="merchantFilter" value="urban" onchange="applyFilters()"> 🏙️ Urban Merchants</label>
+            </div>
+        </div>
+    </aside>
 
-    <div id="createListingModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h3>Create Listing</h3>
-            <form id="createListingForm">
-                <div class="form-group">
-                    <label>Listing Type</label>
-                    <select id="listingType" required>
-                        <option value="available">Product Available</option>
-                        <option value="request">Product Request</option>
+    <!-- MAIN CONTENT -->
+    <main class="market-main">
+        <div class="market-toolbar">
+            <div class="market-toolbar-left">
+                <p class="results-count">Showing <span id="resultsCount">0</span> listings</p>
+            </div>
+            <div class="market-toolbar-right">
+                <button class="btn-create-listing" id="createListingBtn" style="display:none;" onclick="openModal()">
+                    <i class="fas fa-plus"></i> Post Listing
+                </button>
+            </div>
+        </div>
+
+        <div class="tab-filters" style="margin-bottom:20px;">
+            <button class="tab-btn active" onclick="setTab(this, '')">All</button>
+            <button class="tab-btn" onclick="setTab(this, 'available')">Available</button>
+            <button class="tab-btn" onclick="setTab(this, 'request')">Requests</button>
+        </div>
+
+        <div id="listingsContainer" class="listings-grid">
+            <!-- Skeleton loaders -->
+            <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line-sm"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line-sm"></div></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton-body"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line-sm"></div></div></div>
+        </div>
+    </main>
+</div>
+
+<!-- CREATE LISTING MODAL -->
+<div class="modal-overlay" id="createModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3><i class="fas fa-plus-circle" style="color:#16a34a;margin-right:8px;"></i> Post New Listing</h3>
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div id="modalError" class="modal-error"><i class="fas fa-exclamation-circle"></i><span id="modalErrorText"></span></div>
+            <div class="modal-input-group">
+                <label>Listing Type</label>
+                <select id="listingType">
+                    <option value="available">✅ Product Available — I have this product</option>
+                    <option value="request">🔍 Product Request — I need this product</option>
+                </select>
+            </div>
+            <div class="modal-grid">
+                <div class="modal-input-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" placeholder="e.g. Arabica Coffee Beans">
+                </div>
+                <div class="modal-input-group">
+                    <label>Category *</label>
+                    <select id="category">
+                        <option value="">Select category</option>
+                        <option value="coffee">☕ Coffee & Tea</option>
+                        <option value="grains">🌾 Grains & Cereals</option>
+                        <option value="vegetables">🥦 Vegetables</option>
+                        <option value="fruits">🍎 Fruits</option>
+                        <option value="spices">🌶️ Spices & Herbs</option>
+                        <option value="livestock">🐄 Livestock</option>
+                        <option value="other">📦 Other</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>Product Name</label>
-                    <input type="text" id="productName" required>
+                <div class="modal-input-group">
+                    <label>Quantity *</label>
+                    <input type="text" id="quantity" placeholder="e.g. 500kg, 2 tons">
                 </div>
-                <div class="form-group">
-                    <label>Category</label>
-                    <input type="text" id="category" placeholder="e.g., Coffee, Grains, Vegetables" required>
+                <div class="modal-input-group">
+                    <label>Price Range *</label>
+                    <input type="text" id="priceRange" placeholder="e.g. 80-90 ETB/kg">
                 </div>
-                <div class="form-group">
-                    <label>Quantity</label>
-                    <input type="text" id="quantity" placeholder="e.g., 500kg, 100 bags" required>
-                </div>
-                <div class="form-group">
-                    <label>Price Range</label>
-                    <input type="text" id="priceRange" placeholder="e.g., 50-60 Birr/kg" required>
-                </div>
-                <div class="form-group">
-                    <label>Location</label>
-                    <input type="text" id="listingLocation" required>
-                </div>
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="listingDescription" rows="4" required></textarea>
-                </div>
-                <div id="modalError" class="error-message"></div>
-                <button type="submit" class="btn btn-primary">Create Listing</button>
-            </form>
+            </div>
+            <div class="modal-input-group">
+                <label>Location *</label>
+                <input type="text" id="listingLocation" placeholder="e.g. Jimma, Oromia">
+            </div>
+            <div class="modal-input-group">
+                <label>Description *</label>
+                <textarea id="listingDescription" placeholder="Describe your product — quality, availability, delivery options..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-modal-submit" id="submitListingBtn" onclick="submitListing()">
+                <i class="fas fa-paper-plane"></i> <span id="submitListingText">Post Listing</span>
+            </button>
         </div>
     </div>
+</div>
 
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/marketplace.js"></script>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="nav-logo-icon" style="margin-bottom:20px;"><i class="fas fa-handshake"></i></div>
+            <h3>Rural-Urban Connect</h3>
+            <p>Empowering Ethiopian merchants by creating direct trade connections between rural suppliers and urban buyers.</p>
+            <div class="footer-social">
+                <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-btn twitter"><i class="fab fa-twitter"></i></a>
+                <a href="https://t.me/salalire" class="social-btn telegram" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#" class="social-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="marketplace.html"><i class="fas fa-chevron-right"></i> Marketplace</a></li>
+                <li><a href="register.html"><i class="fas fa-chevron-right"></i> Register</a></li>
+                <li><a href="login.html"><i class="fas fa-chevron-right"></i> Login</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Coffee & Tea</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Grains & Cereals</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Vegetables</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Fruits</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Livestock</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                <div class="contact-info"><span>Phone</span><a href="tel:+251953946652">+251 953 946 652</a></div>
+            </div>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-info"><span>Email</span><a href="mailto:samuellire0776@gmail.com">samuellire0776@gmail.com</a></div>
+            </div>
+            <div class="footer-contact-item">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-info"><span>Location</span><p>Addis Ababa, Ethiopia</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 <span>Rural-Urban Connect</span>. Built with ❤️ for Ethiopian Merchants.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="mailto:samuellire0776@gmail.com">Support</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/marketplace-new.js"></script>
 </body>
 </html>
